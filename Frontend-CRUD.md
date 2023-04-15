@@ -9,7 +9,7 @@ Update a group (with authorization) is functional.
 Delete a group (with authorization) is functional.
 
 
-**Partial CRUD feature - Events **
+**Partial CRUD feature - Events**
 
 Read all events is functional.
 Create an event (with authorization) is functional.
