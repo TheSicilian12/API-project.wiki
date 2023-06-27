@@ -2471,3 +2471,78 @@ Returns a membership for a specific user for a specific group
       "statusCode": 404
     }
     ```
+
+### Retrieve all Memberships for a User
+
+Retrieve all memberships for a user
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/groups/memberships/:userId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      {
+      "about": "test test test test test test test test",
+      "city": "city",
+      "state": "state",
+      "id": 1,
+      "name": "group name",
+      "organizerId": 1,
+      "private": true,
+      "type": "In person",
+      "createdAt": <date> string format,
+      "updatedAt": <date> string format,
+      "membershipInfo": {
+                          "groupId": 1,
+                          "id": 1,
+                          "status": "host",
+                          "userId": 11,
+                          "createdAt": <date> string format,
+                          "updatedAt": <date> string format
+                        },
+      "previewImage": {
+                       "groupId": 1,
+                       "id": 17,
+                       "preview": true,
+                       "url" "www.url.jpg",
+                       "createdAt": <date> string format,
+                       "updatedAt": <date> string format
+                      }
+      } 
+    }
+    ```
+
+* Error Response: "userId or groupId is invalid"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "userId or groupId is invalid",
+      "statusCode": 404
+    }
+    ```
+
+* Error Response: "Couldn't find a Membership with the specified id"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Membership couldn't be found",
+      "statusCode": 404
+    }
+    ```
