@@ -882,6 +882,7 @@ Returns all the events of a group specified by its id
           "endDate": "2021-11-19 22:00:00",
           "numAttending": 8,
           "previewImage": "image url",
+          "description": "test test test test test test test test",
           "Group": {
             "id": 1,
             "name": "Evening Tennis on the Water",
@@ -900,6 +901,7 @@ Returns all the events of a group specified by its id
           "endDate": "2021-11-19 22:00:00",
           "numAttending": 4,
           "previewImage": "image url",
+          "description": "test test test test test test test test",
           "Group": {
             "id": 1,
             "name": "Evening Tennis on the Water",
