@@ -1,9 +1,5 @@
 # Meetup Clone
 
-
-
-[meetup-dbdiagram]: ../assets/meetup_dbdiagram.png
-
 ## API Documentation
 
 ## USER AUTHENTICATION/AUTHORIZATION
@@ -2073,5 +2069,50 @@ Return events filtered by query parameters.
         "type": "Type must be 'Online' or 'In Person'",
         "startDate": "Start date must be a valid datetime",
       }
+    }
+    ```
+
+### Get all comments for an event
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/comments/:eventId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "eventId": 1
+	?user?
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+     {
+	"firstName": "John",
+	"lastName": "Smith",
+	"userName": JohnSmith121
+     }
+    }
+    ```
+
+* Error response: "Couldn't find an Event with the specified id"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Event couldn't be found",
+      "statusCode": 404
     }
     ```
