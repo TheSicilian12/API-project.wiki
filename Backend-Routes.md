@@ -2234,3 +2234,66 @@ Edit a comment associated to an event
       "message": "Forbidden",
     }
     ```
+
+### Delete a Comment
+
+Delete a comment
+
+* Require Authentication: true
+* Require proper authorization: Comment must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/comments/delete
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: "You must be logged in."
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "You must be logged in.",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: "Couldn't find a comment with the specified id"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Comment couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: "Not an authorized user"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Not an authorized user",
+      "statusCode": 404
+    }
+    ```
