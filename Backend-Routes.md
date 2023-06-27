@@ -2297,3 +2297,57 @@ Delete a comment
       "statusCode": 404
     }
     ```
+
+### Edit an Event Preview Image
+
+edit an event preview image by event id
+
+* Require Authentication: true
+* Require Authorization: Current User must own the event
+* Request
+  * Method: PUT
+  * URL: /api/event-images/:eventId/images
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+     "url": "www.url.com"
+     ?user?
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+   "successfully edited image"
+    ```
+
+* Error Response: "You must be logged in."
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "You must be logged in.",
+    }
+    ```
+
+* Error Response: "Couldn't find an Event with the specified id"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Event couldn't be found",
+    }
+    ```
