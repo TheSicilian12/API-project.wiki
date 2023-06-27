@@ -2072,7 +2072,7 @@ Return events filtered by query parameters.
     }
     ```
 
-### Get all comments for an event
+### Get all Comments for an Event
 * Require Authentication: false
 * Request
   * Method: GET
@@ -2101,6 +2101,54 @@ Return events filtered by query parameters.
 	"lastName": "Smith",
 	"userName": JohnSmith121
      }
+    }
+    ```
+
+* Error response: "Couldn't find an Event with the specified id"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Event couldn't be found",
+      "statusCode": 404
+    }
+    ```
+### Add a Comment on an Event
+
+Create a comment on an event specified by event Id
+
+* Require Authentication: true
+* Require proper authorization: Current User must be logged in.
+	//Eventually current user must be a member of the group.
+* Request
+  * Method: POST
+  * URL: /api/comments/:eventId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "comment": "test test test test test test test test test test",
+       ?user?
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "eventId": 1,
+      "userId": 1,
+      "comment": "comment": "test test test test test test test test test test"
+      ?verify format?
     }
     ```
 
