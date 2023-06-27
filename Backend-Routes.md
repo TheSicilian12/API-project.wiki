@@ -2164,3 +2164,73 @@ Create a comment on an event specified by event Id
       "statusCode": 404
     }
     ```
+
+### Edit a Comment
+
+Edit a comment associated to an event
+
+* Require Authentication: true
+* Require proper authorization: The current user must own the comment.
+	//Eventually current user must be a member of the group.
+* Request
+  * Method: PUT
+  * URL: /api/comments/edit
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "text": "test test test test test test test test test test",
+      "eventId": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      ?format?
+    }
+    ```
+
+* Error response: "You must be logged in."
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "You must be logged in.",
+       ?is "statusCode" automatically in all of these?
+    }
+    ```
+
+* Error response: "Couldn't find a comment with the specified id"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Comment couldn't be found",
+    }
+    ```
+
+* Error response: "Require proper authorization"
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Forbidden",
+    }
+    ```
