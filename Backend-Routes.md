@@ -1091,8 +1091,7 @@ Creates and returns a new event for a group specified by its id
     }
     ```
 
-
-### Add an Image to a Event based on the Event's id
+### Add an Image to an Event based on the Event's id
 
 Create and return a new image for an event specified by id.
 
@@ -1138,6 +1137,34 @@ Create and return a new image for an event specified by id.
       "statusCode": 404
     }
     ```
+
+* Error response: Couldn't find a Venue with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Venue couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Couldn't find an Event with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Event couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+
 
 ### Edit an Event specified by its id
 
