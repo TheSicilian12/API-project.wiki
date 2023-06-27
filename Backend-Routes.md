@@ -1020,6 +1020,7 @@ Creates and returns a new event for a group specified by its id
       "venueId": 1,
       "name": "Tennis Group First Meet and Greet",
       "type": "Online",
+      "statusType": "Private",
       "capacity": 10,
       "price": 18.50,
       "description": "The first meet and greet for our group! Come say hello!",
@@ -1041,6 +1042,7 @@ Creates and returns a new event for a group specified by its id
       "venueId": 1,
       "name": "Tennis Group First Meet and Greet",
       "type": "Online",
+      "statusType": "Private",
       "capacity": 10,
       "price": 18.50,
       "description": "The first meet and greet for our group! Come say hello!",
@@ -1063,6 +1065,7 @@ Creates and returns a new event for a group specified by its id
         "venueId": "Venue does not exist",
         "name": "Name must be at least 5 characters",
         "type": "Type must be Online or In person",
+        "statusType": "Status must be Private or Public"
         "capacity": "Capacity must be an integer",
         "price": "Price is invalid",
         "description": "Description is required",
@@ -1084,6 +1087,7 @@ Creates and returns a new event for a group specified by its id
       "statusCode": 404
     }
     ```
+
 
 ### Add an Image to a Event based on the Event's id
 
