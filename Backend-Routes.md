@@ -1163,9 +1163,6 @@ Create and return a new image for an event specified by id.
       "statusCode": 404
     }
     ```
-
-
-
 ### Edit an Event specified by its id
 
 Edit and returns an event specified by its id
@@ -1185,6 +1182,7 @@ Edit and returns an event specified by its id
       "venueId": 1,
       "name": "Tennis Group First Meet and Greet",
       "type": "Online",
+      "statusType": "Private",
       "capacity": 10,
       "price": 18.50,
       "description": "The first meet and greet for our group! Come say hello!",
@@ -1206,6 +1204,7 @@ Edit and returns an event specified by its id
       "venueId": 1,
       "name": "Tennis Group First Meet and Greet",
       "type": "Online",
+      "statusType": "Private"
       "capacity": 10,
       "price": 18.50,
       "description": "The first meet and greet for our group! Come say hello!",
@@ -1228,38 +1227,13 @@ Edit and returns an event specified by its id
         "venueId": "Venue does not exist",
         "name": "Name must be at least 5 characters",
         "type": "Type must be Online or In person",
+	"statusType": "Status must be Private or Public"
         "capacity": "Capacity must be an integer",
         "price": "Price is invalid",
         "description": "Description is required",
         "startDate": "Start date must be in the future",
         "endDate": "End date is less than start date",
       }
-    }
-    ```
-
-* Error response: Couldn't find a Venue with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Venue couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Couldn't find an Event with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Event couldn't be found",
-      "statusCode": 404
     }
     ```
 
