@@ -2351,3 +2351,71 @@ edit an event preview image by event id
       "message": "Event couldn't be found",
     }
     ```
+
+### Immediately become a Member of a Group
+
+Immediately become a member of a group, this route exists to make demo easier
+
+* Require Authentication: false
+* Request
+  * Method: POST
+  * URL: /api/groups/:groupId/automembership
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "email": "john.smith@gmail.com",
+      "password": "secret password"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+   	"success"
+    ```
+
+* Error Response: "You need to log in"
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "You need to log in",
+      "statusCode": 400
+    }
+    ```
+
+* Error Response: "Couldn't find a Group with the specified id"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Group couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error Response: "You should not have access to this button"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "You should not have access to this button",
+      "statusCode": 404
+    }
+    ```
