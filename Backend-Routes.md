@@ -314,6 +314,7 @@ Returns the details of a group specified by its id.
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
       "numMembers": 10,
+      "isMember": "true",
       "GroupImages": [
         {
           "id": 1,
