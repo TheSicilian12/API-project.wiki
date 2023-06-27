@@ -2419,3 +2419,55 @@ Immediately become a member of a group, this route exists to make demo easier
       "statusCode": 404
     }
     ```
+
+### Retrieve a Membership for a User for a Group
+
+Returns a membership for a specific user for a specific group
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/groups/:userId/:groupId/membership
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 2,
+      "groupId": 1,
+      "status": "member"
+      } 
+    }
+    ```
+
+* Error Response: "userId or groupId is invalid"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "userId or groupId is invalid",
+      "statusCode": 404
+    }
+    ```
+
+* Error Response: "Couldn't find a Membership with the specified id"
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Membership couldn't be found",
+      "statusCode": 404
+    }
+    ```
